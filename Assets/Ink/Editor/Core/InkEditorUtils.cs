@@ -11,8 +11,8 @@ using UnityEditor.Callbacks;
 using Path = System.IO.Path;
 
 namespace Ink.UnityIntegration {
-	class CreateInkAssetAction : EndNameEditAction {
-		public override void Action(int instanceId, string pathName, string resourceFile) {
+	class CreateInkAssetAction : AssetCreationEndAction {
+		public override void Action(EntityId instanceId, string pathName, string resourceFile) {
 			var text = "";
 			if(File.Exists(resourceFile)) {
 				StreamReader streamReader = new StreamReader(resourceFile);
@@ -22,7 +22,7 @@ namespace Ink.UnityIntegration {
 			UnityEngine.Object asset = CreateScriptAsset(pathName, text);
 			ProjectWindowUtil.ShowCreatedAsset(asset);
 		}
-		
+
 		internal static UnityEngine.Object CreateScriptAsset(string pathName, string text) {
 			string fullPath = Path.GetFullPath(pathName);
 			UTF8Encoding encoding = new UTF8Encoding(true, false);
@@ -123,7 +123,7 @@ namespace Ink.UnityIntegration {
 		}
 
 		public static void CreateNewInkFile (string filePath, string templateFileLocation) {
-			ProjectWindowUtil.StartNameEditingIfProjectWindowExists(0, ScriptableObject.CreateInstance<CreateInkAssetAction>(), filePath, InkBrowserIcons.inkFileIcon, templateFileLocation);
+			ProjectWindowUtil.StartNameEditingIfProjectWindowExists(default(EntityId), ScriptableObject.CreateInstance<CreateInkAssetAction>(), filePath, InkBrowserIcons.inkFileIcon, templateFileLocation);
 		}
 
 		private static string GetSelectedPathOrFallback() {
